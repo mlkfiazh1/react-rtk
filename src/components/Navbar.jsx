@@ -4,24 +4,27 @@ import { useDispatch, useSelector } from "react-redux";
 import { logout } from "../store/authSlice";
 
 function Navbar() {
-    const user = useSelector((state) => state.auth.user);
-    const dispatch = useDispatch();
-    const navigate = useNavigate();
+  const user = useSelector((state) => state.auth.user);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+  const savedCount = useSelector(
+    (state) => Object.keys(state.applications.items).length,
+  );
 
-    const pathname = useRouterState({ select: (s) => s.location.pathname });    
+  const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-    const linkBase = "rounded-md px-3 py-2 text-sm font-medium transition";
+  const linkBase = "rounded-md px-3 py-2 text-sm font-medium transition";
   const active = "bg-brand-600 text-white";
   const idle =
     "text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800";
 
-    function handleLogout() {
+  function handleLogout() {
     dispatch(logout());
     navigate({ to: "/login" });
   }
 
   return (
-     <header className="sticky top-0 z-10 border-b border-slate-200 bg-card/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
+    <header className="sticky top-0 z-10 border-b border-slate-200 bg-card/90 backdrop-blur dark:border-slate-800 dark:bg-slate-900/90">
       <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-6 py-3">
         <div className="flex items-center gap-6">
           <Link
@@ -42,7 +45,7 @@ function Navbar() {
                 to="/saved"
                 className={`${linkBase} ${pathname === "/saved" ? active : idle}`}
               >
-                Saved
+                Saved{savedCount > 0 ? ` (${savedCount})` : ""}
               </Link>
             </nav>
           )}
