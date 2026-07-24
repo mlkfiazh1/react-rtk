@@ -1,8 +1,10 @@
 import { useSelector } from "react-redux";
 import JobCard from "./JobCard";
+import StatsBar from "./StatsBar";
+import { selectSavedEntries } from "../store/applicationsSlice";
 
 function SavedJobs() {
-  const items = useSelector((state) => state.applications.items);
+  const items = useSelector(selectSavedEntries);
   const entries = Object.values(items);
 
   if (entries.length === 0) {
@@ -25,6 +27,8 @@ function SavedJobs() {
           {entries.length} saved · update status as you progress
         </p>
       </div>
+
+      <StatsBar />
 
       <div className="grid gap-4 sm:grid-cols-2">
         {entries.map(({ job }) => (

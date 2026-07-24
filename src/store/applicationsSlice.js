@@ -1,4 +1,4 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSelector, createSlice } from "@reduxjs/toolkit";
 
 const saved = localStorage.getItem("hireboard-applications");
 
@@ -46,3 +46,32 @@ const applicationsSlice = createSlice({
 
 export const { saveJob, unsaveJob, setStatus } = applicationsSlice.actions;
 export default applicationsSlice.reducer;
+
+const selectApplicationsState = (state) => state.applications.items;
+
+export const selectSavedEntries = createSelector(
+  [selectApplicationsState],
+  (items) => Object.values(items),
+);
+
+export const selectSavedCount = createSelector(
+  [selectSavedEntries],
+  (entries) => entries.length,
+);
+
+export const selectStatusCounts = createSelector(
+  [selectSavedEntries],
+  (entries) => {
+    const counts = {
+      saved: 0,
+      applied: 0,
+      interviewing: 0,
+      offer: 0,
+      rejected: 0,
+    };
+    for (const entry of entries) {
+      counts[entry.status] = (counts[entry.status] || 0) + 1;
+    }
+    return counts;
+  },
+);
